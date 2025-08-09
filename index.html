@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momentum AI | Free AI Video Offer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --neon-purple: #9d4edd;
+            --neon-pink: #ff006e;
+            --neon-blue: #3a86ff;
+            --dark-bg: #0f0f1e;
+            --card-bg: rgba(20, 20, 35, 0.8);
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple), 0 0 30px var(--neon-purple);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.7), inset 0 0 15px rgba(157, 78, 221, 0.2);
+            border: 1px solid var(--neon-purple);
+        }
+        
+        .neon-button {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .neon-button:hover {
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.9);
+            transform: translateY(-3px);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.1), rgba(255, 0, 110, 0.1));
+        }
+        
+        .card-bg {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+        }
+        
+        .input-field {
+            background-color: rgba(30, 30, 50, 0.7);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.5);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple); }
+            to { text-shadow: 0 0 20px var(--neon-purple), 0 0 30px var(--neon-purple), 0 0 40px var(--neon-purple); }
+        }
+        
+        .fear-card {
+            transition: all 0.3s ease;
+        }
+        
+        .fear-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2);
+            color: var(--neon-purple);
+        }
+        
+        /* Chat Widget Styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.9);
+        }
+        
+        .chat-button i {
+            color: white;
+            font-size: 24px;
+        }
+        
+        .chat-popup {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.5);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-popup.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            padding: 15px;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+        
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .chat-body {
+            flex: 1;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .chat-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Loading Animation */
+        .loader {
+            border: 3px solid rgba(157, 78, 221, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid var(--neon-purple);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 flex items-center justify-center">
+                    <span class="orbitron text-white font-bold text-xl">M</span>
+                </div>
+                <span class="orbitron text-xl font-bold">MOMENTUM <span class="text-purple-400">A.I.</span> AGENCY</span>
+            </div>
+            <nav>
+                <ul class="flex space-x-8">
+                    <li><a href="#" class="hover:text-purple-400 transition">Home</a></li>
+                    <li><a href="#services" class="hover:text-purple-400 transition">Services</a></li>
+                    <li><a href="#contact" class="hover:text-purple-400 transition">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="orbitron text-4xl md:text-5xl font-bold mb-6">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">FREE AI VIDEO</span> 
+                    <span class="block text-white">FOR ANSWERING AI QUESTIONS</span>
+                </h1>
+                <p class="text-xl mb-8 text-gray-300">
+                    We understand concerns about AI. Answer a few questions and get a personalized AI video that shows how our services can help your business.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-12">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                        <span>No Obligation</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                        <span>Educational Content</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                        <span>Personalized for Your Business</span>
+                    </div>
+                </div>
+                <a href="#contact-form" class="neon-button text-white font-bold py-3 px-8 rounded-full inline-block">
+                    Get My Free AI Video
+                </a>
+            </div>
+            <div class="relative">
+                <div class="bg-gray-900 p-6 rounded-xl neon-border">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 flex items-center justify-center">
+                            <i class="fas fa-robot text-white"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="font-bold">AI Assistant</h3>
+                            <p class="text-xs text-gray-400">Here to help</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 p-3 rounded-lg">
+                            <p class="text-sm">I'm worried AI will replace human jobs</p>
+                        </div>
+                        <div class="bg-purple-900 bg-opacity-30 p-3 rounded-lg">
+                            <p class="text-sm">Our AI enhances human capabilities, doesn't replace them. It handles routine tasks so your team can focus on what matters.</p>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded-lg">
+                            <p class="text-sm">Is AI difficult to implement?</p>
+                        </div>
+                        <div class="bg-purple-900 bg-opacity-30 p-3 rounded-lg">
+                            <p class="text-sm">We make it simple! Our team handles everything from setup to integration with minimal disruption.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-10 -right-10 w-64 h-64 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 opacity-20 blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common AI Fears Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 gradient-bg">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="orbitron text-3xl font-bold text-center mb-16 glow">COMMON AI CONCERNS ADDRESSED</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card-bg p-6 rounded-xl neon-border fear-card">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-900 bg-opacity-50 flex items-center justify-center">
+                            <i class="fas fa-user-times text-purple-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold mb-2">Job Replacement</h3>
+                            <p class="text-gray-300">Our AI solutions are designed to assist your team, not replace them. They handle repetitive tasks so your employees can focus on high-value work.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-bg p-6 rounded-xl neon-border fear-card">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-900 bg-opacity-50 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-purple-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold mb-2">Data Security</h3>
+                            <p class="text-gray-300">We prioritize your data security with enterprise-grade encryption, compliance with regulations, and regular security audits.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-bg p-6 rounded-xl neon-border fear-card">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-900 bg-opacity-50 flex items-center justify-center">
+                            <i class="fas fa-cogs text-purple-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold mb-2">Complex Implementation</h3>
+                            <p class="text-gray-300">Our team handles the entire implementation process with minimal disruption to your operations. We provide full training and support.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-bg p-6 rounded-xl neon-border fear-card">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-900 bg-opacity-50 flex items-center justify-center">
+                            <i class="fas fa-dollar-sign text-purple-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold mb-2">High Costs</h3>
+                            <p class="text-gray-300">Our AI solutions are cost-effective with flexible pricing models. They typically pay for themselves within months through increased efficiency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Services Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="orbitron text-3xl font-bold text-center mb-16">OUR AI SERVICES</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-bg p-8 rounded-xl neon-border text-center">
+                    <div class="text-purple-400 text-5xl mb-6">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI Call Agents</h3>
+                    <p class="text-gray-300 mb-6">Handle calls 24/7 with natural conversations, appointment scheduling, and customer support.</p>
+                </div>
+                
+                <div class="card-bg p-8 rounded-xl neon-border text-center">
+                    <div class="text-purple-400 text-5xl mb-6">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI Chatbots</h3>
+                    <p class="text-gray-300 mb-6">Engage website visitors and social media followers with intelligent conversations.</p>
+                </div>
+                
+                <div class="card-bg p-8 rounded-xl neon-border text-center">
+                    <div class="text-purple-400 text-5xl mb-6">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">24/7 Answering</h3>
+                    <p class="text-gray-300 mb-6">Never miss a customer inquiry with our always-available AI answering service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Status Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 gradient-bg">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="orbitron text-3xl font-bold text-center mb-16 glow">YOUR DIGITAL PRESENCE</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-bg p-8 rounded-xl neon-border text-center">
+                    <div class="text-purple-400 text-5xl mb-6">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Facebook Status</h3>
+                    <p class="text-gray-300 mb-6">How active is your Facebook page? Our AI can help boost engagement and respond to messages instantly.</p>
+                </div>
+                
+                <div class="card-bg p-8 rounded-xl neon-border text-center">
+                    <div class="text-purple-400 text-5xl mb-6">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Social Networks</h3>
+                    <p class="text-gray-300 mb-6">Manage all your social media platforms with AI-powered posting and engagement tools.</p>
+                </div>
+                
+                <div class="card-bg p-8 rounded-xl neon-border text-center">
+                    <div class="text-purple-400 text-5xl mb-6">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Website Performance</h3>
+                    <p class="text-gray-300 mb-6">Convert more website visitors with AI chatbots that engage and qualify leads 24/7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="orbitron text-3xl font-bold text-center mb-4 glow">GET YOUR FREE AI VIDEO</h2>
+            <p class="text-center text-gray-300 mb-12">Answer these questions about AI services and receive a personalized video</p>
+            
+            <div id="contact-form" class="card-bg p-8 rounded-xl neon-border">
+                <form id="ai-questions-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="business-name" class="block mb-2 font-medium">Business Name</label>
+                            <input type="text" id="business-name" class="w-full p-3 rounded-lg input-field text-white" required>
+                        </div>
+                        <div>
+                            <label for="contact-person" class="block mb-2 font-medium">Contact Person</label>
+                            <input type="text" id="contact-person" class="w-full p-3 rounded-lg input-field text-white" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block mb-2 font-medium">Email Address</label>
+                            <input type="email" id="email" class="w-full p-3 rounded-lg input-field text-white" required>
+                        </div>
+                        <div>
+                            <label for="phone" class="block mb-2 font-medium">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full p-3 rounded-lg input-field text-white">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="ai-concern" class="block mb-2 font-medium">What is your biggest concern about using AI in your business?</label>
+                        <select id="ai-concern" class="w-full p-3 rounded-lg input-field text-white" required>
+                            <option value="">Select your biggest concern</option>
+                            <option value="job-replacement">AI replacing human jobs</option>
+                            <option value="data-security">Data security and privacy</option>
+                            <option value="complexity">Too complex to implement</option>
+                            <option value="cost">High implementation costs</option>
+                            <option value="reliability">Reliability and accuracy</option>
+                            <option value="customer-experience">Negative impact on customer experience</option>
+                            <option value="other">Other concern</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="ai-familiarity" class="block mb-2 font-medium">How familiar are you with AI services?</label>
+                        <div class="flex space-x-4 mt-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="familiarity" value="not-familiar" class="mr-2" required>
+                                <span>Not familiar</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="familiarity" value="somewhat-familiar" class="mr-2" required>
+                                <span>Somewhat familiar</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="familiarity" value="very-familiar" class="mr-2" required>
+                                <span>Very familiar</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="ai-interest" class="block mb-2 font-medium">Which AI service are you most interested in?</label>
+                        <select id="ai-interest" class="w-full p-3 rounded-lg input-field text-white" required>
+                            <option value="">Select a service</option>
+                            <option value="call-agents">AI Call Agents</option>
+                            <option value="chatbots">AI Chatbots</option>
+                            <option value="answering-service">24/7 Answering Service</option>
+                            <option value="not-sure">Not sure yet</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="facebook-status" class="block mb-2 font-medium">How would you describe your Facebook page activity?</label>
+                        <select id="facebook-status" class="w-full p-3 rounded-lg input-field text-white" required>
+                            <option value="">Select Facebook activity level</option>
+                            <option value="very-active">Very active (daily posts, high engagement)</option>
+                            <option value="moderately-active">Moderately active (weekly posts, some engagement)</option>
+                            <option value="rarely-active">Rarely active (occasional posts, low engagement)</option>
+                            <option value="inactive">Inactive (no recent activity)</option>
+                            <option value="no-page">Don't have a Facebook page</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="social-networks" class="block mb-2 font-medium">Which other social networks do you use for your business? (Check all that apply)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social1" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social1" class="flex items-center">
+                                    <i class="fab fa-instagram mr-1"></i> Instagram
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social2" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social2" class="flex items-center">
+                                    <i class="fab fa-twitter mr-1"></i> Twitter
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social3" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social3" class="flex items-center">
+                                    <i class="fab fa-linkedin-in mr-1"></i> LinkedIn
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social4" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social4" class="flex items-center">
+                                    <i class="fab fa-youtube mr-1"></i> YouTube
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social5" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social5" class="flex items-center">
+                                    <i class="fab fa-tiktok mr-1"></i> TikTok
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social6" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social6" class="flex items-center">
+                                    <i class="fab fa-pinterest mr-1"></i> Pinterest
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social7" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social7" class="flex items-center">
+                                    <i class="fab fa-snapchat mr-1"></i> Snapchat
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="social8" class="mr-2 h-5 w-5 text-purple-600">
+                                <label for="social8">None</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="website-status" class="block mb-2 font-medium">How would you describe your website's performance?</label>
+                        <select id="website-status" class="w-full p-3 rounded-lg input-field text-white" required>
+                            <option value="">Select website performance</option>
+                            <option value="excellent">Excellent (high traffic, good conversions)</option>
+                            <option value="good">Good (steady traffic, some conversions)</option>
+                            <option value="average">Average (low traffic, few conversions)</option>
+                            <option value="poor">Poor (very little traffic, no conversions)</option>
+                            <option value="no-website">Don't have a website</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="business-challenge" class="block mb-2 font-medium">What business challenge are you hoping AI can solve?</label>
+                        <textarea id="business-challenge" rows="4" class="w-full p-3 rounded-lg input-field text-white" placeholder="e.g., handling after-hours calls, reducing response time, qualifying leads..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="additional-concerns" class="block mb-2 font-medium">Any other concerns or questions about AI?</label>
+                        <textarea id="additional-concerns" rows="3" class="w-full p-3 rounded-lg input-field text-white" placeholder="Tell us anything else that would help us address your concerns..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="neon-button text-white font-bold py-3 px-8 rounded-full">
+                            Get My Free AI Video
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="loading" class="hidden text-center">
+                    <div class="loader"></div>
+                    <p class="mt-4">Processing your request...</p>
+                </div>
+                
+                <div id="success-message" class="hidden mt-8 p-4 bg-green-900 bg-opacity-30 border border-green-700 rounded-lg text-center">
+                    <i class="fas fa-check-circle text-green-500 text-2xl mb-2"></i>
+                    <h3 class="text-xl font-bold mb-2">Thank You!</h3>
+                    <p>We've received your information and will create your personalized AI video addressing your concerns. We'll send it to <span id="user-email" class="font-bold"></span> shortly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-6">
+                <p class="text-lg mb-4">Connect With Us</p>
+                <div class="flex justify-center space-x-6 mb-4">
+                    <a href="https://www.facebook.com/profile.php?id=61578301230785" target="_blank" class="text-gray-400 hover:text-purple-400 transition social-icon">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-purple-400 font-bold">momentumaimarketing@gmail.com</p>
+                <a href="https://www.facebook.com/profile.php?id=61578301230785" target="_blank" class="text-purple-400 hover:text-purple-300 transition inline-block mt-2">
+                    https://www.facebook.com/profile.php?id=61578301230785
+                </a>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 Momentum AI Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" id="chat-button">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-popup" id="chat-popup">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <button class="chat-close" id="chat-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-body">
+                <iframe class="chat-iframe" src="https://chat.z.ai/space/n0rqh6tghg61-art"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('ai-questions-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            document.getElementById('ai-questions-form').style.display = 'none';
+            document.getElementById('loading').classList.remove('hidden');
+            
+            // Get form values
+            const businessName = document.getElementById('business-name').value;
+            const contactPerson = document.getElementById('contact-person').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const aiConcern = document.getElementById('ai-concern').value;
+            const aiFamiliarity = document.querySelector('input[name="familiarity"]:checked').value;
+            const aiInterest = document.getElementById('ai-interest').value;
+            const facebookStatus = document.getElementById('facebook-status').value;
+            const websiteStatus = document.getElementById('website-status').value;
+            const businessChallenge = document.getElementById('business-challenge').value;
+            const additionalConcerns = document.getElementById('additional-concerns').value;
+            
+            // Get selected social networks
+            const socialNetworks = [];
+            if (document.getElementById('social1').checked) socialNetworks.push('Instagram');
+            if (document.getElementById('social2').checked) socialNetworks.push('Twitter');
+            if (document.getElementById('social3').checked) socialNetworks.push('LinkedIn');
+            if (document.getElementById('social4').checked) socialNetworks.push('YouTube');
+            if (document.getElementById('social5').checked) socialNetworks.push('TikTok');
+            if (document.getElementById('social6').checked) socialNetworks.push('Pinterest');
+            if (document.getElementById('social7').checked) socialNetworks.push('Snapchat');
+            if (document.getElementById('social8').checked) socialNetworks.push('None');
+            
+            // Prepare form data
+            const formData = {
+                businessName,
+                contactPerson,
+                email,
+                phone,
+                aiConcern,
+                aiFamiliarity,
+                aiInterest,
+                facebookStatus,
+                socialNetworks,
+                websiteStatus,
+                businessChallenge,
+                additionalConcerns
+            };
+            
+            // Simulate API call with setTimeout
+            setTimeout(() => {
+                // Hide loading and show success message
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+                document.getElementById('user-email').textContent = email;
+                
+                // Log form data (in a real implementation, you would send this to a server)
+                console.log('Form data:', formData);
+                
+                // In a real implementation, you would send this data to your server
+                // which would then send an email to momentumaimarketing@gmail.com
+                // Here's how you might do it with fetch:
+                /*
+                fetch('https://your-server-endpoint.com/submit-form', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('success-message').classList.remove('hidden');
+                    document.getElementById('user-email').textContent = email;
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    document.getElementById('loading').classList.add('hidden');
+                    // Show error message
+                });
+                */
+            }, 2000); // Simulate 2 second processing time
+        });
+        
+        // Chat widget functionality
+        const chatButton = document.getElementById('chat-button');
+        const chatPopup = document.getElementById('chat-popup');
+        const chatClose = document.getElementById('chat-close');
+        
+        chatButton.addEventListener('click', function() {
+            chatPopup.classList.toggle('active');
+        });
+        
+        chatClose.addEventListener('click', function() {
+            chatPopup.classList.remove('active');
+        });
+        
+        // Close chat when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!chatButton.contains(event.target) && !chatPopup.contains(event.target)) {
+                chatPopup.classList.remove('active');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
